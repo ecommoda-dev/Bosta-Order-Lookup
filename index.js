@@ -1,7 +1,9 @@
 // ══════════════════════════════════════════════════════════════
 // §HEADER
 // Worker: bosta-order-lookup-worker — EcomModa
-// skills: worker-builder v3.7.0 · html-builder v7.0.0 · bosta-api-helper v1.1.0 · constants v3.1.0 · shopify-graphql-helper v2.1.0 — 24-09-2026
+// skills: worker-builder v3.7.0 · html-builder v7.0.0 · bosta-api-helper v1.1.0 · constants v6.5.0 · shopify-graphql-helper v3.4.0 — 27-12-2026
+//
+// WORKER_VERSION 3.6.0 — ترقية Shopify Admin API 2026-01 → 2026-10 (`SHOPIFY_API_VERSION` بس). مستند `findOrder` اتأكد على schema 2026-10 بلا تعديل.
 //
 // WORKER_VERSION 3.5.2 — 🔴 تصحيح: الصافي = total_amount + المبلغ الأونلاين (لو capturedStatus=SUCCEEDED) − bosta_fees.
 // اتأكد من ملف التحصيل WEDCOD12AUG26 (عمود Net Value) على 3 أوردرات: 1350−133.95=1216.05 · 2700−137.94=2562.06 · 1350−119.13=1230.87.
@@ -72,7 +74,7 @@
 // ══════════════════════════════════════════════════════════════
 // §CONSTANTS
 // ══════════════════════════════════════════════════════════════
-const WORKER_VERSION = '3.5.2';
+const WORKER_VERSION = '3.6.0';
 
 // قيمة `tool` في جدول logs — ecommoda-constants §7
 const TOOL_NAME = 'bosta_lookup';
@@ -85,7 +87,7 @@ function resolveAuthTool(appId) { return AUTH_APPS.has(appId) ? appId : TOOL_NAM
 // Bosta — EcomModa عندها **حساب واحد** (constants §3 · bosta-api-helper Step 0a).
 // ممنوع أي مفتاح بلاحقة 1ry/2ry هنا — ده بتاع Khiam Store.
 const BOSTA_API_BASE = 'https://app.bosta.co/api/v2';
-const SHOPIFY_API_VERSION = '2026-01';   // صريح دايمًا، أبدًا "latest"
+const SHOPIFY_API_VERSION = '2026-10';   // صريح دايمًا، أبدًا "latest"
 
 
 // ══════════════════════════════════════════════════════════════

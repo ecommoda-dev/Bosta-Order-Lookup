@@ -7,7 +7,7 @@
 **بتعمل إيه:** البحث عن شحنة بوسطة برقم الأوردر (Business Reference) وعرض حالتها،
 مع زرار لمزامنة 4 ميتافيلدز على أوردر Shopify، وسجل عمليات في D1.
 **مين بيستخدمها:** مخزن / خدمة عملاء
-**الإصدار:** Worker `v3.5.2` · الواجهة `v3.5.2`
+**الإصدار:** Worker `v3.6.0` · الواجهة `v3.5.2`
 
 > 🆕 **v3.5.2 (10-11-2026):** 🔴 تصحيح الصافي للأوردر الأونلاين: **الصافي = `total_amount` + المبلغ الأونلاين (لو `capturedStatus = SUCCEEDED`) − `bosta_fees`**. متأكَّد من ملف التحصيل `WEDCOD12AUG26` (عمود Net Value) على 3 أوردرات: 1350−133.95=1216.05 · 2700−137.94=2562.06 · 1350−119.13=1230.87. المبلغ الأونلاين بيتسوّى في نفس الـ cash-out. قيم `capturedStatus` غير `SUCCEEDED` لسه مش معروفة ومش بتتحسب. `MIN_WORKER_VERSION` بقت `3.5.2`.
 
@@ -158,10 +158,10 @@ git show <sha>:Index.html
 | ecommoda-worker-builder | v3.7.0 |
 | ecommoda-html-builder | v7.0.0 |
 | bosta-api-helper | v1.1.0 |
-| ecommoda-constants | v3.1.0 |
-| shopify-graphql-helper | v2.1.0 |
+| ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
+| shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 24-09-2026 · `index.js` v2.0.1 · `index.html` v2.0.0
+آخر مطابقة: 27-12-2026 · `index.js` v3.6.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v2.0.0
 🔴 معلّقة: — لا شيء
 
 ## مسائل مفتوحة
@@ -315,10 +315,10 @@ git show <sha>:Index.html
 | ecommoda-worker-builder | v3.7.0 |
 | ecommoda-html-builder | v7.0.0 |
 | bosta-api-helper | v1.1.0 |
-| ecommoda-constants | v3.1.0 |
-| shopify-graphql-helper | v2.1.0 |
+| ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
+| shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 24-09-2026 · `index.js` v2.0.1 · `index.html` v2.0.0
+آخر مطابقة: 27-12-2026 · `index.js` v3.6.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v2.0.0
 🔴 معلّقة: — لا شيء
 
 ## مسائل مفتوحة
@@ -479,10 +479,10 @@ git show <sha>:Index.html
 | ecommoda-worker-builder | v3.7.0 |
 | ecommoda-html-builder | v7.0.0 |
 | bosta-api-helper | v1.1.0 |
-| ecommoda-constants | v3.1.0 |
-| shopify-graphql-helper | v2.1.0 |
+| ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
+| shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 24-09-2026 · `index.js` v2.0.1 · `index.html` v2.0.0
+آخر مطابقة: 27-12-2026 · `index.js` v3.6.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v2.0.0
 🔴 معلّقة: — لا شيء
 
 ## مسائل مفتوحة
@@ -636,10 +636,10 @@ git show <sha>:Index.html
 | ecommoda-worker-builder | v3.7.0 |
 | ecommoda-html-builder | v7.0.0 |
 | bosta-api-helper | v1.1.0 |
-| ecommoda-constants | v3.1.0 |
-| shopify-graphql-helper | v2.1.0 |
+| ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
+| shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 24-09-2026 · `index.js` v2.0.1 · `index.html` v2.0.0
+آخر مطابقة: 27-12-2026 · `index.js` v3.6.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v2.0.0
 🔴 معلّقة: — لا شيء
 
 ## مسائل مفتوحة
