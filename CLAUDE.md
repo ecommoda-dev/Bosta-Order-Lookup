@@ -7,7 +7,7 @@
 **بتعمل إيه:** البحث عن شحنة بوسطة برقم الأوردر (Business Reference) وعرض حالتها،
 مع زرار لمزامنة 4 ميتافيلدز على أوردر Shopify، وسجل عمليات في D1.
 **مين بيستخدمها:** مخزن / خدمة عملاء
-**الإصدار:** Worker `v3.6.0` · الواجهة `v3.5.2`
+**الإصدار:** Worker `v3.7.0` · الواجهة `v3.5.2`
 
 > 🆕 **v3.5.2 (10-11-2026):** 🔴 تصحيح الصافي للأوردر الأونلاين: **الصافي = `total_amount` + المبلغ الأونلاين (لو `capturedStatus = SUCCEEDED`) − `bosta_fees`**. متأكَّد من ملف التحصيل `WEDCOD12AUG26` (عمود Net Value) على 3 أوردرات: 1350−133.95=1216.05 · 2700−137.94=2562.06 · 1350−119.13=1230.87. المبلغ الأونلاين بيتسوّى في نفس الـ cash-out. قيم `capturedStatus` غير `SUCCEEDED` لسه مش معروفة ومش بتتحسب. `MIN_WORKER_VERSION` بقت `3.5.2`.
 
@@ -49,7 +49,7 @@
 | `GET ?action=check_employee` · `POST register_pin` · `POST verify_employee` · `GET log_logout` · `GET get_employees` | Universal D1 Auth |
 | `GET ?action=get_logs` · `get_logs_count` · `get_logs_export` | سجل العمليات + التصدير |
 | `GET ?action=history&tracking=<tn>` | سجل أحداث شحنة من جدول `bosta_webhook_events` (قراءة فقط، 503 لو الجدول ناقص) |
-| `GET ?action=diag` · `get_config` | الفحص الذاتي ونسخة الـ Worker |
+| `GET ?action=diag` · `get_config` | الفحص الذاتي ونسخة الـ Worker — **من v3.7.0** `diag` فيه سطرين `تطبيق شوبيفاي (Custom App)` و`شوبيفاي API version` (المطلوب · الفعلي) |
 
 > ⛔ **الشكل القديم اتشال في v2.0.0:** `GET /?order=` و`POST /sync` مابقوش شغالين.
 > السبب إنهم كانوا **بلا أي مصادقة**، فأي حد يعرف الرابط كان يقدر يكتب ميتافيلدز
@@ -155,13 +155,13 @@ git show <sha>:Index.html
 
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
-| ecommoda-worker-builder | v3.7.0 |
+| ecommoda-worker-builder | v4.6.1 |
 | ecommoda-html-builder | v7.0.0 |
 | bosta-api-helper | v1.1.0 |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 27-12-2026 · `index.js` v3.6.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v2.0.0
+آخر مطابقة: 28-12-2026 · `index.js` v3.7.0 (worker-builder v4.6.1) · `index.html` v2.0.0
 🔴 معلّقة: — لا شيء
 
 ## مسائل مفتوحة
@@ -172,7 +172,7 @@ git show <sha>:Index.html
   على كل نداء لحد ما يتضاف (برسالة صريحة، مش فشل صامت).
 - الموظفين لازم يكونوا موجودين في جدول `employees` وليهم PIN عشان يدخلوا.
 
-آخر تحديث: 12-09-2026 — 14:30
+آخر تحديث: 28-12-2026 — v3.7.0 (worker-builder v4.6.1: `OAUTH_MAX_ATTEMPTS` · `extensions.cost` · سطرين التطبيق والإصدار في `diag` · `Object.hasOwn` + كاسر تعادل `id` في ترتيب السجل · التشيك v3.2)
 
 </div>
  `lookup` بيرجّع كمان `location` و`canceledAt` و`whatsapp` و`callsNumber`/`smsNumber`، والواجهة بتعرض 3 أقسام جوه «بيانات الشحنة»: «📍 الموقع الحالي للشحنة» · «🚫 تفاصيل الإلغاء» · «💬 محادثات واتساب مع العميل». الموجود بس بيتعرض. `MIN_WORKER_VERSION` بقت `3.4.0`.
@@ -206,7 +206,7 @@ git show <sha>:Index.html
 | `GET ?action=check_employee` · `POST register_pin` · `POST verify_employee` · `GET log_logout` · `GET get_employees` | Universal D1 Auth |
 | `GET ?action=get_logs` · `get_logs_count` · `get_logs_export` | سجل العمليات + التصدير |
 | `GET ?action=history&tracking=<tn>` | سجل أحداث شحنة من جدول `bosta_webhook_events` (قراءة فقط، 503 لو الجدول ناقص) |
-| `GET ?action=diag` · `get_config` | الفحص الذاتي ونسخة الـ Worker |
+| `GET ?action=diag` · `get_config` | الفحص الذاتي ونسخة الـ Worker — **من v3.7.0** `diag` فيه سطرين `تطبيق شوبيفاي (Custom App)` و`شوبيفاي API version` (المطلوب · الفعلي) |
 
 > ⛔ **الشكل القديم اتشال في v2.0.0:** `GET /?order=` و`POST /sync` مابقوش شغالين.
 > السبب إنهم كانوا **بلا أي مصادقة**، فأي حد يعرف الرابط كان يقدر يكتب ميتافيلدز
@@ -312,13 +312,13 @@ git show <sha>:Index.html
 
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
-| ecommoda-worker-builder | v3.7.0 |
+| ecommoda-worker-builder | v4.6.1 |
 | ecommoda-html-builder | v7.0.0 |
 | bosta-api-helper | v1.1.0 |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 27-12-2026 · `index.js` v3.6.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v2.0.0
+آخر مطابقة: 28-12-2026 · `index.js` v3.7.0 (worker-builder v4.6.1) · `index.html` v2.0.0
 🔴 معلّقة: — لا شيء
 
 ## مسائل مفتوحة
@@ -329,7 +329,7 @@ git show <sha>:Index.html
   على كل نداء لحد ما يتضاف (برسالة صريحة، مش فشل صامت).
 - الموظفين لازم يكونوا موجودين في جدول `employees` وليهم PIN عشان يدخلوا.
 
-آخر تحديث: 12-09-2026 — 14:30
+آخر تحديث: 28-12-2026 — v3.7.0 (worker-builder v4.6.1: `OAUTH_MAX_ATTEMPTS` · `extensions.cost` · سطرين التطبيق والإصدار في `diag` · `Object.hasOwn` + كاسر تعادل `id` في ترتيب السجل · التشيك v3.2)
 
 </div>
  `finance.onlinePayment` من `paymentInfo` والواجهة بتعرض «💳 مدفوع أونلاين» (المبلغ · الحالة · المزوّد · رقم العملية). الأوردر المدفوع أونلاين `cod` بتاعه `0` و`wallet.cashCycle.total_amount` `0` — المبلغ **مش** في أي منهم، فالصافي بيطلع -الرسوم والواجهة بتوضّح السبب. `paymentInfo` موجود في `search` و`GET` الاتنين. 🟡 **مقيس على شحنة واحدة** (`#50232`: `amount 1350` · `capturedStatus SUCCEEDED` · `provider Flash`) — قيم `capturedStatus` التانية غير معروفة (غير `SUCCEEDED` بيتعرض «غير مؤكدة») ومعنى تسوية المبلغ ده في الـ cash-out **غير مقيس**. `MIN_WORKER_VERSION` بقت `3.5.1`.
@@ -370,7 +370,7 @@ git show <sha>:Index.html
 | `GET ?action=check_employee` · `POST register_pin` · `POST verify_employee` · `GET log_logout` · `GET get_employees` | Universal D1 Auth |
 | `GET ?action=get_logs` · `get_logs_count` · `get_logs_export` | سجل العمليات + التصدير |
 | `GET ?action=history&tracking=<tn>` | سجل أحداث شحنة من جدول `bosta_webhook_events` (قراءة فقط، 503 لو الجدول ناقص) |
-| `GET ?action=diag` · `get_config` | الفحص الذاتي ونسخة الـ Worker |
+| `GET ?action=diag` · `get_config` | الفحص الذاتي ونسخة الـ Worker — **من v3.7.0** `diag` فيه سطرين `تطبيق شوبيفاي (Custom App)` و`شوبيفاي API version` (المطلوب · الفعلي) |
 
 > ⛔ **الشكل القديم اتشال في v2.0.0:** `GET /?order=` و`POST /sync` مابقوش شغالين.
 > السبب إنهم كانوا **بلا أي مصادقة**، فأي حد يعرف الرابط كان يقدر يكتب ميتافيلدز
@@ -476,13 +476,13 @@ git show <sha>:Index.html
 
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
-| ecommoda-worker-builder | v3.7.0 |
+| ecommoda-worker-builder | v4.6.1 |
 | ecommoda-html-builder | v7.0.0 |
 | bosta-api-helper | v1.1.0 |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 27-12-2026 · `index.js` v3.6.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v2.0.0
+آخر مطابقة: 28-12-2026 · `index.js` v3.7.0 (worker-builder v4.6.1) · `index.html` v2.0.0
 🔴 معلّقة: — لا شيء
 
 ## مسائل مفتوحة
@@ -493,7 +493,7 @@ git show <sha>:Index.html
   على كل نداء لحد ما يتضاف (برسالة صريحة، مش فشل صامت).
 - الموظفين لازم يكونوا موجودين في جدول `employees` وليهم PIN عشان يدخلوا.
 
-آخر تحديث: 12-09-2026 — 14:30
+آخر تحديث: 28-12-2026 — v3.7.0 (worker-builder v4.6.1: `OAUTH_MAX_ATTEMPTS` · `extensions.cost` · سطرين التطبيق والإصدار في `diag` · `Object.hasOwn` + كاسر تعادل `id` في ترتيب السجل · التشيك v3.2)
 
 </div>
  `lookup` بيرجّع كمان `location` و`canceledAt` و`whatsapp` و`callsNumber`/`smsNumber`، والواجهة بتعرض 3 أقسام جوه «بيانات الشحنة»: «📍 الموقع الحالي للشحنة» · «🚫 تفاصيل الإلغاء» · «💬 محادثات واتساب مع العميل». الموجود بس بيتعرض. `MIN_WORKER_VERSION` بقت `3.4.0`.
@@ -527,7 +527,7 @@ git show <sha>:Index.html
 | `GET ?action=check_employee` · `POST register_pin` · `POST verify_employee` · `GET log_logout` · `GET get_employees` | Universal D1 Auth |
 | `GET ?action=get_logs` · `get_logs_count` · `get_logs_export` | سجل العمليات + التصدير |
 | `GET ?action=history&tracking=<tn>` | سجل أحداث شحنة من جدول `bosta_webhook_events` (قراءة فقط، 503 لو الجدول ناقص) |
-| `GET ?action=diag` · `get_config` | الفحص الذاتي ونسخة الـ Worker |
+| `GET ?action=diag` · `get_config` | الفحص الذاتي ونسخة الـ Worker — **من v3.7.0** `diag` فيه سطرين `تطبيق شوبيفاي (Custom App)` و`شوبيفاي API version` (المطلوب · الفعلي) |
 
 > ⛔ **الشكل القديم اتشال في v2.0.0:** `GET /?order=` و`POST /sync` مابقوش شغالين.
 > السبب إنهم كانوا **بلا أي مصادقة**، فأي حد يعرف الرابط كان يقدر يكتب ميتافيلدز
@@ -633,13 +633,13 @@ git show <sha>:Index.html
 
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
-| ecommoda-worker-builder | v3.7.0 |
+| ecommoda-worker-builder | v4.6.1 |
 | ecommoda-html-builder | v7.0.0 |
 | bosta-api-helper | v1.1.0 |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 27-12-2026 · `index.js` v3.6.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v2.0.0
+آخر مطابقة: 28-12-2026 · `index.js` v3.7.0 (worker-builder v4.6.1) · `index.html` v2.0.0
 🔴 معلّقة: — لا شيء
 
 ## مسائل مفتوحة
@@ -650,6 +650,6 @@ git show <sha>:Index.html
   على كل نداء لحد ما يتضاف (برسالة صريحة، مش فشل صامت).
 - الموظفين لازم يكونوا موجودين في جدول `employees` وليهم PIN عشان يدخلوا.
 
-آخر تحديث: 12-09-2026 — 14:30
+آخر تحديث: 28-12-2026 — v3.7.0 (worker-builder v4.6.1: `OAUTH_MAX_ATTEMPTS` · `extensions.cost` · سطرين التطبيق والإصدار في `diag` · `Object.hasOwn` + كاسر تعادل `id` في ترتيب السجل · التشيك v3.2)
 
 </div>
